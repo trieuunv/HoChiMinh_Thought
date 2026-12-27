@@ -1,61 +1,61 @@
-# Tư tưởng Hồ Chí Minh — Web App Học Tập & Ôn Luyện
+# Ho Chi Minh Thought — Study & Practice Web App
 
-Ứng dụng web học tập tối giản xây dựng bằng **React + Vite** với font **Inter**, hỗ trợ đọc lý thuyết theo slide bài giảng, ôn tập trọng tâm (trích dẫn, hội nghị, tác phẩm) và luyện trắc nghiệm chuyên sâu kèm giải thích, theo dõi tiến trình và chế độ **Thẻ gợi nhớ (Flashcard)**.
+A minimalist learning and exam-preparation web application built with **React + Vite** and the **Inter** typeface. It dynamically loads lecture-based chapter theory, key study highlights (quotes, historical conferences, notable works), and an interactive multiple-choice question bank with explanations, progress tracking, and a **Flashcard Memory Aid** mode.
 
-## Tính năng chính
+## Features
 
-- **Lý thuyết (6 chương theo slide bài giảng):** Nạp động từ `public/lithuyet.md`, hỗ trợ mục lục nhanh (TOC), tìm kiếm toàn văn, tùy chỉnh cỡ chữ (`A-` / `A` / `A+`), lưu bookmark từng mục và đánh dấu tiến độ học từng chương.
-- **Trọng tâm (Tóm tắt, Trích dẫn & Tác phẩm):** Nạp động từ `public/trongtam.md`, tổng hợp các câu nói trích dẫn tiêu biểu, hội nghị lịch sử, hành trình 1911–1920 và các tác phẩm kinh điển (*Bản án chế độ thực dân Pháp*, *Đường Kách Mệnh*, *Nhật ký trong tù*, *Tuyên ngôn Độc lập 1945*).
-- **Trắc nghiệm (736 câu hỏi chia thành 25 phần):** Nạp động từ `public/quizzes.json`, tách thành 2 phần **Đề ôn trọng tâm VKU** và 23 phần theo từng chương/chuyên đề:
-  - **Luyện tập có giải thích:** Có nút mở gợi ý từ khóa (`H`) trước khi chọn; hiển thị ngay giải thích chi tiết phía dưới, mẹo ghi nhớ và liên kết xem lại chương lý thuyết tương ứng.
-  - **Chế độ Thẻ gợi nhớ (Flashcard):** Lật thẻ (`Space`) học thuộc nhanh, tự động lặp lại những câu đánh dấu *"Chưa nhớ"* cho đến khi thuộc.
-  - **Thi thử tính giờ:** Chấm điểm thang 10, đánh dấu cờ câu phân vân và xem lại chi tiết giải thích từng câu.
-  - **Theo dõi tiến trình & Ghi chú cá nhân:** Lưu tự động trên `localStorage` tiến độ từng phần, danh sách câu làm sai, mục lý thuyết đã lưu và ghi chú gợi nhớ riêng của người học.
-- **Giao diện tối giản:** Hỗ trợ chế độ **Sáng / Tối** và hiển thị responsive trên máy tính, máy tính bảng và điện thoại.
+- **Core Theory (6 Chapters from Lecture Slides):** Dynamically loaded from `public/lithuyet.md`. Includes a sticky Table of Contents, full-text search, adjustable reading font size (`A-` / `A` / `A+`), section bookmarks, and chapter completion tracking.
+- **Key Highlights (Summaries, Quotes & Works):** Dynamically loaded from `public/trongtam.md`. Consolidates concise chapter summaries, famous quotations, key historical conferences, the 1911–1920 journey, and major works (*Le Procès de la colonisation française*, *Đường Kách Mệnh*, *Prison Diary*, *Declaration of Independence 1945*).
+- **Interactive Multiple-Choice Quizzes (736 Questions across 25 Parts):** Dynamically loaded from `public/quizzes.json`, organized into **2 VKU Focus Sets** and **23 Chapter/Topic Sets**:
+  - **Practice Mode with Explanations:** Includes an optional keyword memory hint (`H`) before answering, instant feedback with detailed explanations underneath, memory cues, and quick links back to the corresponding theory chapter.
+  - **Flashcard Memory Mode:** Flip cards (`Space`) for active recall. Cards marked *"Not yet"* automatically re-enter the queue until mastered.
+  - **Timed Exam Mode:** Simulates real tests with a timer, question navigator, question flagging, 10-point grading, and full post-exam explanation review.
+  - **Progress Tracking & Personal Notes:** Persists per-part progress, wrong-answer review lists, saved bookmarks, and custom personal memory notes in `localStorage`.
+- **Minimalist Design:** Clean, distraction-free UI with **Light / Dark** theme toggle and full mobile responsiveness.
 
-## Công nghệ sử dụng
+## Tech Stack
 
 - **React 19** + **Vite 6**
-- **Inter** (`@fontsource/inter` hỗ trợ đầy đủ tiếng Việt)
-- **Lucide React** (bộ icon tối giản)
-- Lưu trữ tiến trình cục bộ bằng **LocalStorage**
+- **Inter** (`@fontsource/inter` with Vietnamese subset support)
+- **Lucide React** (minimalist icons)
+- **LocalStorage** for client-side progress persistence
 
-## Cấu trúc thư mục
+## Project Structure
 
 ```text
-├── documents/                  # Tài liệu nguồn (slide .pptx, tài liệu lý thuyết, đề trắc nghiệm)
+├── documents/                  # Source study materials (.pptx slides, theory docs, MCQ banks)
 ├── public/
-│   ├── lithuyet.md             # File tổng hợp Lý thuyết cốt lõi 6 chương (load động)
-│   ├── trongtam.md             # File tổng hợp Trọng tâm, trích dẫn & tác phẩm (load động)
-│   └── quizzes.json            # Ngân hàng 736 câu trắc nghiệm chia 25 phần (load động)
+│   ├── lithuyet.md             # Consolidated 6-chapter core theory (dynamically loaded)
+│   ├── trongtam.md             # Consolidated highlights, quotes & works (dynamically loaded)
+│   └── quizzes.json            # 736 multiple-choice questions split into 25 parts (dynamically loaded)
 ├── src/
 │   ├── components/             # DashboardView, TheoryView, QuizView, SavedView, Sidebar
 │   ├── hooks/                  # useTheoryData, useQuizData, useLocalStorage
-│   ├── styles/                 # Hệ thống thiết kế CSS tối giản (Light/Dark)
-│   └── utils/                  # Bộ parse & render Markdown
+│   ├── styles/                 # Minimalist Light/Dark design system
+│   └── utils/                  # Dynamic Markdown parser & inline renderer
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
-## Cài đặt và chạy dự án
+## Getting Started
 
 ```bash
-# Cài đặt thư viện
+# Install dependencies
 npm install
 
-# Chạy môi trường phát triển (mặc định http://localhost:5173)
+# Start development server (default: http://localhost:5173)
 npm run dev
 
-# Build bản production
+# Build for production
 npm run build
 
-# Xem trước bản production
+# Preview production build
 npm run preview
 ```
 
-## Cập nhật nội dung không cần sửa code
+## Updating Study Content (No Code Changes Required)
 
-- **Chỉnh sửa hoặc bổ sung Lý thuyết:** Sửa trực tiếp file `public/lithuyet.md`.
-- **Chỉnh sửa hoặc bổ sung mục Trọng tâm:** Sửa trực tiếp file `public/trongtam.md`.
-- **Cập nhật bộ câu hỏi Trắc nghiệm:** Sửa trực tiếp file `public/quizzes.json`.
+- **Core Theory:** Edit `public/lithuyet.md` directly.
+- **Key Highlights:** Edit `public/trongtam.md` directly.
+- **Quiz Bank:** Edit `public/quizzes.json` directly.
