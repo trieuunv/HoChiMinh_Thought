@@ -206,12 +206,13 @@ export function parseTheoryMarkdown(markdown) {
       }
     }
 
-    // Tách nhãn "Chương X" hoặc "Chuyên đề" khỏi tiêu đề
-    const headingMatch = ch.rawHeading.match(/^(Chương\s+\d+|Chuyên đề)\s*:\s*(.+)$/i);
+    // Tách nhãn "Chương X", "Trọng tâm X" hoặc "Chuyên đề X" khỏi tiêu đề
+    const headingMatch = ch.rawHeading.match(
+      /^(Chương\s+\d+|Trọng tâm(?:\s+\d+)?|Chuyên đề(?:\s+\d+)?)\s*:\s*(.+)$/i
+    );
     const label = headingMatch ? headingMatch[1] : `Chương ${number}`;
     const title = headingMatch ? headingMatch[2].trim() : ch.rawHeading;
-    const isSpecial = /^chuyên đề/i.test(label);
-    const shortBadge = isSpecial ? '★' : String(number);
+    const shortBadge = meta.badge || String(number);
 
     const chapterId = meta.id || slugify(label) || `chuong-${number}`;
     const shortTitle = meta.short || title;
