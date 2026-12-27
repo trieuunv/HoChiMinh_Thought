@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Menu, RefreshCw } from 'lucide-react';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheoryData } from './hooks/useTheoryData';
@@ -39,6 +39,7 @@ export function App() {
   const [activeHighlightId, setActiveHighlightId] = useState('');
   const [quizInitialFilter, setQuizInitialFilter] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pendingScrollSectionRef = useRef(null);
 
   const [theme, setTheme] = useLocalStorage('tthcm-theme', 'light');
   const [completedChapters, setCompletedChapters] = useLocalStorage(
@@ -70,6 +71,28 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // Luôn cuộn về đầu trang khi chuyển tab hoặc chuyển chương/phần trọng tâm
+  useEffect(() => {
+    if (pendingScrollSectionRef.current) {
+      const targetId = pendingScrollSectionRef.current;
+      pendingScrollSectionRef.current = null;
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+          }
+        }, 60);
+      });
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [activeTab, activeChapterId, activeHighlightId]);
 
   useEffect(() => {
     if (
@@ -206,19 +229,26 @@ export function App() {
   };
 
   const handleJumpToSection = (sourceTab, chapterId, sectionId) => {
+    pendingScrollSectionRef.current = sectionId;
     if (sourceTab === 'highlights') {
+      if (activeTab === 'highlights' && activeHighlightId === chapterId) {
+        pendingScrollSectionRef.current = null;
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       setActiveHighlightId(chapterId);
       setActiveTab('highlights');
     } else {
+      if (activeTab === 'theory' && activeChapterId === chapterId) {
+        pendingScrollSectionRef.current = null;
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       setActiveChapterId(chapterId);
       setActiveTab('theory');
     }
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    });
   };
 
   const handleOpenQuizWithFilter = (filterValue) => {

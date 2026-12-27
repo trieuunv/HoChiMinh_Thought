@@ -1630,8 +1630,107 @@ code {
   max-width: 400px;
 }
 
+/* ===== Mobile Helpers (hidden on desktop) ===== */
+.mobile-theory-nav {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mobile-chapter-select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+}
+
+.mobile-chapter-select:focus {
+  border-color: var(--ink);
+}
+
+.active-outline {
+  border-color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.mobile-toc-panel {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.mobile-toc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-toc-item {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.mobile-toc-item:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  z-index: 25;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.scroll-top-btn:hover {
+  background: var(--bg-subtle);
+  transform: translateY(-2px);
+}
+
+.mobile-quiz-dock {
+  display: none;
+}
+
+.mobile-dock-counter {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {
+  .mobile-theory-nav {
+    display: flex;
+  }
+
   .stats-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1684,7 +1783,52 @@ code {
   }
 
   .page-container {
-    padding: 24px 18px 56px;
+    padding: 20px 16px 56px;
+  }
+
+  .page-container.has-mobile-dock {
+    padding-bottom: 96px;
+  }
+
+  .page-title {
+    font-size: 23px;
+  }
+
+  .article-title {
+    font-size: 22px;
+  }
+
+  .theory-section {
+    scroll-margin-top: 70px;
+  }
+
+  .theory-toolbar {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .search-box {
+    max-width: none;
+    width: 100%;
+  }
+
+  .tabs-bar {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-pills::-webkit-scrollbar {
+    display: none;
   }
 
   .stats-grid,
@@ -1702,11 +1846,38 @@ code {
   }
 
   .flashcard-box {
-    padding: 20px 18px;
+    padding: 18px 16px;
   }
 
-  .flashcard-judge-bar {
-    flex-direction: column;
+  .flashcard-reveal-bar,
+  .flashcard-judge-bar,
+  .question-footer,
+  .shortcut-hint {
+    display: none;
+  }
+
+  .mobile-quiz-dock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    z-index: 32;
+  }
+
+  .mobile-quiz-dock .btn {
+    min-height: 42px;
+  }
+
+  .option-btn {
+    padding: 12px 13px;
+    font-size: 14px;
   }
 
   .chapter-row {
@@ -1714,7 +1885,20 @@ code {
     align-items: flex-start;
   }
 
+  .chapter-row-actions {
+    width: 100%;
+  }
+
+  .chapter-row-actions .btn {
+    flex: 1;
+  }
+
   .question-card {
-    padding: 20px 18px;
+    padding: 18px 16px;
+  }
+
+  .question-text {
+    font-size: 16px;
+    margin-bottom: 16px;
   }
 }

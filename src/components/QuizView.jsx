@@ -193,6 +193,12 @@ export function QuizView({
     return () => window.clearInterval(timer);
   }, [stage]);
 
+  // Tự cuộn về đầu trang mỗi khi chuyển màn hình hoặc chuyển câu hỏi/thẻ mới
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+  }, [stage, currentIndex, flashRememberedCount, flashRepeatCount]);
+
   const currentQuestion = sessionQuestions[currentIndex];
   const currentSelected = currentQuestion
     ? answers[currentQuestion.id]
@@ -601,7 +607,7 @@ export function QuizView({
     const isMastered = masteredSet.has(currentCard.id);
 
     return (
-      <div className="page-container" style={{ maxWidth: '820px' }}>
+      <div className="page-container has-mobile-dock" style={{ maxWidth: '820px' }}>
         <div className="quiz-topbar">
           <button
             type="button"
@@ -817,6 +823,52 @@ export function QuizView({
                 <span className="kbd">→</span> Đã thuộc
               </div>
             </div>
+          )}
+        </div>
+
+        {/* Thanh thao tác nhanh cố định dưới đáy trên mobile */}
+        <div className="mobile-quiz-dock">
+          {!flashFlipped ? (
+            <>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setFlashShowHint((h) => !h)}
+              >
+                <Lightbulb size={15} />
+                {flashShowHint ? 'Ẩn gợi ý' : 'Gợi ý'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ flex: 1 }}
+                onClick={() => setFlashFlipped(true)}
+              >
+                <Eye size={15} />
+                Hiện đáp án
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                style={{ flex: 1 }}
+                onClick={() => handleFlashOutcome(false)}
+              >
+                <RotateCcw size={15} />
+                Chưa nhớ
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ flex: 1 }}
+                onClick={() => handleFlashOutcome(true)}
+              >
+                <CheckCircle2 size={15} />
+                Đã thuộc
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -1092,7 +1144,7 @@ export function QuizView({
   const isCurrentMastered = currentQuestion && masteredSet.has(currentQuestion.id);
 
   return (
-    <div className="page-container">
+    <div className="page-container has-mobile-dock">
       <div className="quiz-topbar">
         <button
           type="button"
@@ -1430,6 +1482,66 @@ export function QuizView({
             )}
           </div>
         </aside>
+      </div>
+
+      {/* Thanh điều hướng cố định phía dưới trên mobile — chuyển câu ngay không cần cuộn */}
+      <div className="mobile-quiz-dock">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          disabled={currentIndex === 0}
+          onClick={() => {
+            setCurrentIndex((i) => i - 1);
+            setEditingNoteId(null);
+          }}
+        >
+          <ArrowLeft size={15} />
+          Trước
+        </button>
+
+        {mode === 'practice' && !isRevealed ? (
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() =>
+              setRevealedHints((prev) => ({
+                ...prev,
+                [currentQuestion.id]: !prev[currentQuestion.id],
+              }))
+            }
+          >
+            <Lightbulb size={15} />
+            {isHintOpen ? 'Ẩn gợi ý' : 'Gợi ý'}
+          </button>
+        ) : (
+          <span className="mobile-dock-counter">
+            {currentIndex + 1}/{sessionQuestions.length}
+          </span>
+        )}
+
+        {currentIndex < sessionQuestions.length - 1 ? (
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ flex: 1 }}
+            onClick={() => {
+              setCurrentIndex((i) => i + 1);
+              setEditingNoteId(null);
+            }}
+          >
+            Câu tiếp
+            <ArrowRight size={15} />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-primary"
+            style={{ flex: 1 }}
+            onClick={handleSubmitExam}
+          >
+            {mode === 'practice' ? 'Xem tổng kết' : 'Nộp bài'}
+          </button>
+        )}
       </div>
     </div>
   );

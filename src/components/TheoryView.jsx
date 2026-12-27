@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Search,
   Bookmark,
@@ -6,10 +6,12 @@ import {
   Circle,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   CheckSquare,
   Lightbulb,
   X,
   FileDown,
+  List,
 } from 'lucide-react';
 import { renderInlineMarkdown } from '../utils/renderInlineMarkdown';
 
@@ -117,6 +119,20 @@ export function TheoryView({
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [fontSize, setFontSize] = useState('md');
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 380);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileTocOpen(false);
+  }, [activeChapterId]);
 
   const activeIndex = Math.max(
     0,
@@ -244,6 +260,55 @@ export function TheoryView({
           </div>
         </div>
       </div>
+
+      {!searchQuery.trim() && (
+        <div className="mobile-theory-nav">
+          <select
+            className="mobile-chapter-select"
+            value={chapter.id}
+            onChange={(e) => {
+              onSelectChapter(e.target.value);
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }}
+            aria-label="Chọn nhanh chương"
+          >
+            {chapters.map((ch) => (
+              <option key={ch.id} value={ch.id}>
+                {ch.label}: {ch.shortTitle || ch.title}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            className={`btn btn-secondary btn-sm ${mobileTocOpen ? 'active-outline' : ''}`}
+            onClick={() => setMobileTocOpen((prev) => !prev)}
+          >
+            <List size={14} />
+            Mục lục ({chapter.sections.length})
+          </button>
+        </div>
+      )}
+
+      {mobileTocOpen && !searchQuery.trim() && (
+        <div className="mobile-toc-panel">
+          <div className="toc-title" style={{ marginBottom: '8px' }}>
+            Nhảy nhanh trong {chapter.label}
+          </div>
+          <div className="mobile-toc-links">
+            {chapter.sections.map((sec) => (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className="mobile-toc-item"
+                onClick={() => setMobileTocOpen(false)}
+              >
+                {sec.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {showChapterSwitcher && !searchQuery.trim() && (
         <div className="filter-pills" style={{ marginBottom: '22px' }}>
@@ -446,6 +511,18 @@ export function TheoryView({
             </ul>
           </aside>
         </div>
+      )}
+
+      {showScrollTop && (
+        <button
+          type="button"
+          className="scroll-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Cuộn lên đầu trang"
+          title="Lên đầu trang"
+        >
+          <ArrowUp size={17} />
+        </button>
       )}
     </div>
   );
