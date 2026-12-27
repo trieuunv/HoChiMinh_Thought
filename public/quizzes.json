@@ -1594,8 +1594,8 @@
         "Chính sách của nó phù hợp với điều kiện nước ta"
       ],
       "correctIndex": 2,
-      "explanation": "Theo hệ thống kiến thức Chương 2: Cơ sở & Quá trình hình thành, phương án chính xác là “Phương pháp làm việc biện chứng”. Bạn có thể xem lại phần lý thuyết tương ứng để nắm sâu hơn luận điểm này.",
-      "memoryHint": "Thuộc trọng tâm Chương 2: Cơ sở & Quá trình hình thành: Hãy bám sát lập trường cách mạng, lấy dân làm gốc và tính thống nhất giữa lý luận với thực tiễn của Hồ Chí Minh."
+      "explanation": "Phương án đúng là “Phương pháp làm việc biện chứng”. Hồ Chí Minh nhận định: 'Học thuyết của Khổng Tử có ưu điểm là sự tu dưỡng đạo đức cá nhân. Tôn giáo của Jêsu có ưu điểm là lòng nhân ái cao cả. Chủ nghĩa Mác có ưu điểm là phương pháp làm việc biện chứng. Chủ nghĩa Tôn Dật Tiên có ưu điểm là chính sách của nó thích hợp với điều kiện nước ta.'",
+      "memoryHint": "Bộ 4 ưu điểm kinh điển: Khổng Tử (đạo đức) – Giêsu (nhân ái) – Mác (phương pháp biện chứng) – Tôn Dật Tiên (chính sách phù hợp)."
     },
     {
       "id": "q-0089",
@@ -2121,9 +2121,9 @@
         "Chủ nghĩa nhân đạo triệt để.",
         "Bản chất khoa học."
       ],
-      "correctIndex": 2,
-      "explanation": "Phương án đúng là “Chủ nghĩa nhân đạo triệt để.”. Tháng 7/1920 (ngày 16–17/7), đọc 'Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa' của Lênin trên báo L'Humanité, Nguyễn Ái Quốc tìm thấy con đường cứu nước theo cách mạng vô sản.",
-      "memoryHint": "Tháng 7/1920 — báo Nhân đạo — Luận cương Lênin → tìm thấy con đường cách mạng vô sản."
+      "correctIndex": 0,
+      "explanation": "Phương án đúng là “Phương pháp làm việc biện chứng.”. Hồ Chí Minh nhận định: 'Học thuyết của Khổng Tử có ưu điểm là sự tu dưỡng đạo đức cá nhân. Tôn giáo của Jêsu có ưu điểm là lòng nhân ái cao cả. Chủ nghĩa Mác có ưu điểm là phương pháp làm việc biện chứng. Chủ nghĩa Tôn Dật Tiên có ưu điểm là chính sách của nó thích hợp với điều kiện nước ta.'",
+      "memoryHint": "Bộ 4 ưu điểm kinh điển: Khổng Tử (đạo đức) – Giêsu (nhân ái) – Mác (phương pháp biện chứng) – Tôn Dật Tiên (chính sách phù hợp)."
     },
     {
       "id": "q-0122",
@@ -2281,8 +2281,8 @@
         "1920 - 1930.",
         "1930 - 1945."
       ],
-      "correctIndex": 2,
-      "explanation": "Mốc thời gian chính xác là “1920 - 1930.” (thuộc nội dung Chương 2: Cơ sở & Quá trình hình thành). Ghi nhớ mốc này theo trục lịch sử cách mạng Việt Nam sẽ giúp tránh nhầm lẫn.",
+      "correctIndex": 0,
+      "explanation": "Mốc thời gian chính xác là “Trước 1911.” (thuộc nội dung Chương 2: Cơ sở & Quá trình hình thành). Ghi nhớ mốc này theo trục lịch sử cách mạng Việt Nam sẽ giúp tránh nhầm lẫn.",
       "memoryHint": "Gợi nhớ mốc thời gian (Chương 2: Cơ sở & Quá trình hình thành): Đặt sự kiện này vào đúng giai đoạn 1911–1920, 1920–1930, 1930–1941 hay 1941–1969 để khoanh vùng."
     },
     {
@@ -2297,8 +2297,8 @@
         "1920 - 1930.",
         "1930 - 1945."
       ],
-      "correctIndex": 3,
-      "explanation": "Mốc thời gian chính xác là “1930 - 1945.” (thuộc nội dung Chương 2: Cơ sở & Quá trình hình thành). Ghi nhớ mốc này theo trục lịch sử cách mạng Việt Nam sẽ giúp tránh nhầm lẫn.",
+      "correctIndex": 0,
+      "explanation": "Mốc thời gian chính xác là “1911 - 1920.” (thuộc nội dung Chương 2: Cơ sở & Quá trình hình thành). Ghi nhớ mốc này theo trục lịch sử cách mạng Việt Nam sẽ giúp tránh nhầm lẫn.",
       "memoryHint": "Gợi nhớ mốc thời gian (Chương 2: Cơ sở & Quá trình hình thành): Đặt sự kiện này vào đúng giai đoạn 1911–1920, 1920–1930, 1930–1941 hay 1941–1969 để khoanh vùng."
     },
     {
@@ -2441,9 +2441,9 @@
         "20/6/1969.",
         "10/5/1965."
       ],
-      "correctIndex": 1,
-      "explanation": "Phương án đúng là “15/5/1969.”. Trong bản Di chúc thiêng liêng (viết từ 1965–1969), Chủ tịch Hồ Chí Minh căn dặn về Đảng cầm quyền, đoàn kết, đạo đức cách mạng, bồi dưỡng thế hệ trẻ và mong muốn xây dựng nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh.",
-      "memoryHint": "Di chúc (1965–1969): căn dặn cuối cùng về Đảng, đoàn kết, thế hệ trẻ và thống nhất đất nước."
+      "correctIndex": 3,
+      "explanation": "Phương án đúng là “10/5/1965.”. Chủ tịch Hồ Chí Minh bắt đầu viết bản Di chúc lịch sử từ ngày 10/5/1965 và tiếp tục đọc lại, sửa chữa, bổ sung hằng năm vào dịp tháng 5 cho đến tháng 5/1969.",
+      "memoryHint": "Mốc Di chúc: Bắt đầu viết 10/5/1965 → hoàn chỉnh cuối cùng 5/1969."
     },
     {
       "id": "q-0142",
